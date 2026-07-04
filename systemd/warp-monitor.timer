@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Cloudflare WARP account type check
+
+[Timer]
+OnCalendar=*-*-* 09:15:00
+RandomizedDelaySec=15m
+Persistent=true
+Unit=warp-monitor.service
+
+[Install]
+WantedBy=timers.target

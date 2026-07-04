@@ -1,0 +1,16 @@
+[Unit]
+Description=Check Cloudflare WARP account type and alert to Telegram
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/warp-monitor.env
+ExecStart=/opt/warp-monitor/check-warp-account.sh
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/warp-monitor

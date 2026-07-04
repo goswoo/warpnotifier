@@ -1,0 +1,3 @@
+Registration missing: false
+Account type: Free
+Device name: server
