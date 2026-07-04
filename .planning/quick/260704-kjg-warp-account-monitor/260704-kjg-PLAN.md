@@ -54,7 +54,7 @@ creates `/etc/warp-monitor.env` with mode `0600`.
 
 **Files:** `scripts/check-warp-account.sh`
 
-**Action:** Load external config, run `warp-cli registration show`, parse
+**Action:** Load external config, run `warp-cli --accept-tos registration show`, parse
 `Account type:`, send Telegram alerts, and persist last state.
 
 **Verify:** Run sample-backed tests for `Unlimited`, `Free`, dry-run, and repeat

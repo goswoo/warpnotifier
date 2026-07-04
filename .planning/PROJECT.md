@@ -3,8 +3,8 @@
 ## What This Is
 
 Warp Account Monitor is a small host-level Linux monitoring package. It checks
-Cloudflare WARP account status with `warp-cli registration show` and sends a
-Telegram alert if the account type changes to `Free`.
+Cloudflare WARP account status with `warp-cli --accept-tos registration show`
+and sends a Telegram alert if the account type changes to `Free`.
 
 The monitor is for a server where WARP already runs on the host. It deliberately
 does not patch Marzban, does not add a second Telegram polling bot, and does not
@@ -23,9 +23,9 @@ without Telegram spam.
 
 ### Active
 
-- [ ] Provide a host-level bash check for `warp-cli registration show`.
+- [ ] Provide a host-level bash check for `warp-cli --accept-tos registration show`.
 - [ ] Parse `Account type:` values for `Unlimited`, `Free`, missing, and unknown.
-- [ ] Send `Warp changed to Free` through Telegram Bot API when required.
+- [ ] Send a prominent WARP alert through Telegram Bot API when required.
 - [ ] Suppress duplicate `Free` alerts in `ALERT_MODE=on_change`.
 - [ ] Keep Telegram token outside the script in `/etc/warp-monitor.env`.
 - [ ] Install and schedule the check through systemd service and timer files.
@@ -60,6 +60,8 @@ layout, configuration, alert modes, install flow, and verification criteria.
 | Use Telegram Bot API directly | Avoids Marzban/container coupling | - Pending |
 | Default to `ALERT_MODE=on_change` | Prevents notification spam | - Pending |
 | Treat `Free` as alert state, not process failure | Keeps systemd service healthy for valid parsed states | - Pending |
+| Include `--accept-tos` in the default WARP command | systemd runs without a TTY and `warp-cli` can otherwise fail on Terms of Service acceptance | - Pending |
+| Use prominent Free alert text | The production notification should stand out in Telegram | - Pending |
 
 ## Evolution
 

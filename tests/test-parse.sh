@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SCRIPT="${ROOT_DIR}/scripts/check-warp-account.sh"
 TMP_DIR="$(mktemp -d)"
+FREE_ALERT_TEXT=$'🚨 WARP ALERT 🚨\n\nAccount type changed to FREE'
 
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -56,19 +57,19 @@ assert_not_contains "$output" "would send Telegram message"
 rm -rf "${TMP_DIR}/state"
 output="$(run_check sample-free.txt)"
 assert_contains "$output" "Current Account type: Free"
-assert_contains "$output" "DRY_RUN=true, would send Telegram message: Warp changed to Free"
+assert_contains "$output" "DRY_RUN=true, would send Telegram message: ${FREE_ALERT_TEXT}"
 
 rm -rf "${TMP_DIR}/state"
 first_output="$(run_check sample-free.txt)"
 second_output="$(run_check sample-free.txt)"
-assert_contains "$first_output" "would send Telegram message: Warp changed to Free"
+assert_contains "$first_output" "would send Telegram message: ${FREE_ALERT_TEXT}"
 assert_contains "$second_output" "Account is still Free, alert already sent before"
-assert_not_contains "$second_output" "would send Telegram message: Warp changed to Free"
+assert_not_contains "$second_output" "would send Telegram message: ${FREE_ALERT_TEXT}"
 
 rm -rf "${TMP_DIR}/state"
 always_first="$(run_check sample-free.txt always)"
 always_second="$(run_check sample-free.txt always)"
-assert_contains "$always_first" "would send Telegram message: Warp changed to Free"
-assert_contains "$always_second" "would send Telegram message: Warp changed to Free"
+assert_contains "$always_first" "would send Telegram message: ${FREE_ALERT_TEXT}"
+assert_contains "$always_second" "would send Telegram message: ${FREE_ALERT_TEXT}"
 
 echo "OK"

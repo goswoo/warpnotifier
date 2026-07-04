@@ -18,6 +18,10 @@ the operator without Telegram spam.
 - Execute inline because GSD agents are not installed in this environment.
 - Create an initial git commit after verification because the repo has no prior
   commits.
+- After server testing, include `--accept-tos` in the default `warp-cli` command
+  because the systemd service runs without a TTY.
+- Use prominent Telegram text for Free alerts:
+  `🚨 WARP ALERT 🚨` followed by `Account type changed to FREE`.
 
 ## Verification
 

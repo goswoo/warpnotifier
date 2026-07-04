@@ -17,6 +17,16 @@ Implemented the host-level WARP account monitor package from
 - Added `scripts/check-warp-account.sh` with external config loading,
   `warp-cli` command execution, `Account type:` parsing, Telegram Bot API
   alerting, dry-run mode, state persistence, and error handling.
+- Updated the default WARP command to include `--accept-tos` after server
+  verification showed systemd has no TTY for interactive Terms of Service
+  acceptance.
+- Updated the Free alert text to:
+
+  ```text
+  🚨 WARP ALERT 🚨
+
+  Account type changed to FREE
+  ```
 - Added systemd service and timer units for daily execution with
   `RandomizedDelaySec=15m` and `Persistent=true`.
 - Added root install/uninstall scripts that place files under `/opt`,

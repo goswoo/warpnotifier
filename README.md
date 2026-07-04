@@ -4,8 +4,9 @@ Host-level monitor that checks the Cloudflare WARP account type once a day and
 sends a Telegram alert if the account changes to `Free`.
 
 The monitor is intentionally outside Marzban and outside Docker. It runs on the
-host through a systemd timer, calls `warp-cli registration show`, parses
-`Account type:`, and sends a direct Telegram Bot API `sendMessage` request.
+host through a systemd timer, calls `warp-cli --accept-tos registration show`,
+parses `Account type:`, and sends a direct Telegram Bot API `sendMessage`
+request.
 
 ## Files
 
@@ -47,14 +48,23 @@ DRY_RUN="false"
 
 STATE_DIR="/var/lib/warp-monitor"
 STATE_FILE="/var/lib/warp-monitor/last_account_type"
-WARP_CLI_CMD="warp-cli registration show"
+WARP_CLI_CMD="warp-cli --accept-tos registration show"
+FREE_ALERT_TEXT="🚨 WARP ALERT 🚨
+
+Account type changed to FREE"
 ```
 
 `ALERT_MODE` values:
 
-- `on_change`: send `Warp changed to Free` only when the previous state was not
-  `Free`.
+- `on_change`: send `FREE_ALERT_TEXT` only when the previous state was not `Free`.
 - `always`: send the alert on every run while the account type is `Free`.
+
+The default `WARP_CLI_CMD` includes `--accept-tos` because systemd runs without a
+TTY. Without that flag, `warp-cli` can fail with:
+
+```text
+Please accept the WARP Terms of Service by running this command in a TTY or by passing the --accept-tos flag.
+```
 
 `DRY_RUN=true` logs the Telegram message that would be sent and does not require
 a Telegram token.

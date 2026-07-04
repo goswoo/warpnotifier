@@ -7,7 +7,7 @@
 
 ### WARP Check
 
-- [x] **WARP-01**: The script runs `warp-cli registration show` by default.
+- [x] **WARP-01**: The script runs `warp-cli --accept-tos registration show` by default.
 - [x] **WARP-02**: The script extracts the first `Account type:` value.
 - [x] **WARP-03**: The script treats `Unlimited` as a no-alert successful state.
 - [x] **WARP-04**: The script treats `Free` as an alertable successful state.
@@ -17,8 +17,8 @@
 
 - [x] **ALRT-01**: Telegram token and chat id are read from external config, not embedded in the script.
 - [x] **ALRT-02**: `DRY_RUN=true` logs the message that would be sent without using Telegram.
-- [x] **ALRT-03**: `ALERT_MODE=on_change` sends `Warp changed to Free` only when the previous state was not `Free`.
-- [x] **ALRT-04**: `ALERT_MODE=always` sends `Warp changed to Free` on every `Free` run.
+- [x] **ALRT-03**: `ALERT_MODE=on_change` sends the configured Free alert text only when the previous state was not `Free`.
+- [x] **ALRT-04**: `ALERT_MODE=always` sends the configured Free alert text on every `Free` run.
 - [x] **ALRT-05**: `ALERT_ON_ERROR=true` can send alerts for command or parse failures.
 
 ### Operations

@@ -16,10 +16,15 @@ TELEGRAM_TIMEOUT_SECONDS="${TELEGRAM_TIMEOUT_SECONDS:-15}"
 ALERT_MODE="${ALERT_MODE:-on_change}"
 ALERT_ON_ERROR="${ALERT_ON_ERROR:-true}"
 DRY_RUN="${DRY_RUN:-false}"
+FREE_ALERT_TEXT="${FREE_ALERT_TEXT:-}"
+
+if [[ -z "$FREE_ALERT_TEXT" ]]; then
+  FREE_ALERT_TEXT=$'🚨 WARP ALERT 🚨\n\nAccount type changed to FREE'
+fi
 
 STATE_DIR="${STATE_DIR:-/var/lib/warp-monitor}"
 STATE_FILE="${STATE_FILE:-$STATE_DIR/last_account_type}"
-WARP_CLI_CMD="${WARP_CLI_CMD:-warp-cli registration show}"
+WARP_CLI_CMD="${WARP_CLI_CMD:-warp-cli --accept-tos registration show}"
 
 log() {
   printf '[%s] %s\n' "$(date -Is)" "$*" >&2
@@ -105,11 +110,11 @@ handle_free() {
 
   case "$ALERT_MODE" in
     always)
-      send_telegram "Warp changed to Free"
+      send_telegram "$FREE_ALERT_TEXT"
       ;;
     on_change)
       if [[ "$previous_type" != "Free" ]]; then
-        send_telegram "Warp changed to Free"
+        send_telegram "$FREE_ALERT_TEXT"
       else
         log "Account is still Free, alert already sent before"
       fi
